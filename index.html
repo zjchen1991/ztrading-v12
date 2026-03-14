@@ -35,7 +35,8 @@ body{background:var(--bg);color:var(--t1);font-family:var(--fm);-webkit-font-smo
 .tab{padding:0 10px;height:42px;display:flex;align-items:center;font-size:10px;color:var(--t3);cursor:pointer;font-weight:600;border-bottom:2px solid transparent;transition:all .12s;letter-spacing:.04em;text-transform:uppercase}
 .tab:hover{color:var(--t2)}.tab.on{color:var(--ac);border-color:var(--ac)}
 .nav-r{display:flex;align-items:center;gap:8px}
-.s-dot{width:5px;height:5px;border-radius:50%;background:var(--g);box-shadow:0 0 6px rgba(0,212,160,.6);animation:bk 2s ease-in-out infinite}
+.s-dot{width:5px;height:5px;border-radius:50%;background:var(--t4);box-shadow:none;transition:background .3s,box-shadow .3s}
+.s-dot.connected{background:var(--g);box-shadow:0 0 6px rgba(0,212,160,.6);animation:bk 2s ease-in-out infinite}
 @keyframes bk{0%,100%{opacity:1}50%{opacity:.2}}
 .mode-badge{font-size:9px;font-weight:700;letter-spacing:.1em;padding:2px 8px;border-radius:2px;cursor:pointer;transition:all .2s;user-select:none}
 .mode-badge.paper{background:rgba(255,140,66,.1);color:var(--o);border:1px solid rgba(255,140,66,.25)}
@@ -188,6 +189,7 @@ body{background:var(--bg);color:var(--t1);font-family:var(--fm);-webkit-font-smo
 .set-lbl{font-size:10px;color:var(--t2)}.set-lbl span{display:block;font-size:8.5px;color:var(--t4);margin-top:1px}
 .set-val{display:flex;align-items:center;gap:5px}
 .set-in{background:var(--in);border:1px solid var(--bd);color:var(--t1);font-family:var(--fm);font-size:10px;padding:4px 6px;border-radius:var(--radius);width:72px;text-align:right;outline:none}
+.set-in.wide{width:100%;max-width:340px;text-align:left;font-size:9px}
 .set-in:focus{border-color:var(--ac)}
 .set-sel{background:var(--in);border:1px solid var(--bd);color:var(--t1);font-family:var(--fm);font-size:10px;padding:4px 6px;border-radius:var(--radius);outline:none;cursor:pointer}
 .set-sel:focus{border-color:var(--ac)}
@@ -250,7 +252,7 @@ body{background:var(--bg);color:var(--t1);font-family:var(--fm);-webkit-font-smo
 <!-- NAV -->
 <nav class="nav">
   <div class="nav-l">
-    <a href="#" class="logo"><span class="logo-i">⚡</span>Ztrading Pilot<span class="v">v11</span></a>
+    <a href="#" class="logo"><span class="logo-i">⚡</span>Ztrading Pilot<span class="v">v12</span></a>
     <div class="tabs" id="navTabs">
       <div class="tab on" data-p="bot">Bot</div>
       <div class="tab" data-p="trade">Trade</div>
@@ -262,7 +264,7 @@ body{background:var(--bg);color:var(--t1);font-family:var(--fm);-webkit-font-smo
   <div class="nav-r">
     <div style="display:flex;align-items:center;gap:4px">
       <span class="s-dot" id="connDot"></span>
-      <span style="color:var(--g);font-size:9.5px;font-weight:600;letter-spacing:.06em" id="connLabel">LIVE</span>
+      <span style="color:var(--t3);font-size:9.5px;font-weight:600;letter-spacing:.06em" id="connLabel">SYNCING</span>
     </div>
     <span class="mode-badge paper" id="modeBadge" onclick="toggleMode()">PAPER</span>
     <span class="clk" id="clk">--:--:--</span>
@@ -407,7 +409,7 @@ body{background:var(--bg);color:var(--t1);font-family:var(--fm);-webkit-font-smo
         <div style="overflow-x:auto;max-height:200px">
           <table class="hist-table">
             <thead>
-              <tr><th>Time</th><th>Symbol</th><th>Side</th><th>Entry</th><th>Exit</th><th>P&L</th><th style="text-align:right">%</th></tr>
+              <tr><th>Time</th><th>Symbol</th><th>Side</th><th>Layer</th><th>Entry</th><th>Exit</th><th>P&L</th><th style="text-align:right">%</th></tr>
             </thead>
             <tbody id="histBody"></tbody>
           </table>
@@ -428,7 +430,7 @@ body{background:var(--bg);color:var(--t1);font-family:var(--fm);-webkit-font-smo
           <span class="ph-t">Alert Log</span>
           <button class="console-btn" onclick="clearLog()">Clear</button>
         </div>
-        <div class="log-wrap" id="alertLog"></div>
+        <div class="log-wrap" id="alertLog"><div class="log-entry"><span class="log-ts">--:--:--</span><span class="log-msg" style="color:var(--t4);font-style:italic">No alerts yet — bot events will appear here</span></div></div>
       </div>
     </div>
 
@@ -587,10 +589,10 @@ body{background:var(--bg);color:var(--t1);font-family:var(--fm);-webkit-font-smo
           </select>
         </div>
       </div>
-      <div class="set-row">
+      <div class="set-row" style="flex-direction:column;align-items:flex-start;gap:5px">
         <div class="set-lbl">Data source URL<span>GitHub raw URL for data.json</span></div>
-        <div class="set-val">
-          <input class="set-in" type="text" id="cfgDataUrl" value="https://raw.githubusercontent.com/zjchen1991/ztrading-data/main/data.json" style="width:280px;text-align:left;font-size:9px">
+        <div class="set-val" style="width:100%">
+          <input class="set-in wide" type="text" id="cfgDataUrl">
         </div>
       </div>
       <div class="set-row">
@@ -603,10 +605,10 @@ body{background:var(--bg);color:var(--t1);font-family:var(--fm);-webkit-font-smo
     </div>
     <div class="set-sec">
       <h3>Watched Symbols (display only)</h3>
-      <div class="set-row">
+      <div class="set-row" style="flex-direction:column;align-items:flex-start;gap:5px">
         <div class="set-lbl">Active pairs<span>Comma-separated, e.g. BTCUSDT,ETHUSDT</span></div>
-        <div class="set-val">
-          <input class="set-in" type="text" id="cfgSyms" value="BTCUSDT,ETHUSDT,XAUUSDT,XAGUSDT,HYPEUSDT" style="width:260px;text-align:left;font-size:9px">
+        <div class="set-val" style="width:100%">
+          <input class="set-in wide" type="text" id="cfgSyms">
         </div>
       </div>
     </div>
@@ -642,7 +644,7 @@ body{background:var(--bg);color:var(--t1);font-family:var(--fm);-webkit-font-smo
 </div>
 
 <footer class="foot">
-  Ztrading Pilot v11 · Market data: <span id="footSrc">Aster DEX</span> · Mode: <span id="footMode">PAPER</span>
+  Ztrading Pilot v12 · Market data: <span id="footSrc">Aster DEX</span> · Mode: <span id="footMode">PAPER</span>
 </footer>
 
 <script>
@@ -670,9 +672,8 @@ var sel=0,side='LONG',aTF='1h',cMode='line',selPage='bot';
 var PT={bal:10000,start:10000,pos:[],hist:[],eq:[10000],maxEq:10000,maxDD:0,todayPnl:0,todayTrades:0,dayStr:new Date().toDateString()};
 var botData=null; // raw data.json from bot
 
-// API: Aster DEX prices (falls back to Binance for symbols not on Aster)
+// API constants moved into fetchPrices block above
 var ASTER_API='https://fapi.asterdex.com/fapi/v1';
-var BINANCE_API='https://api.binance.com/api/v3';
 
 // ── CLOCK ─────────────────────────────────────────────────────────────
 (function(){var e=document.getElementById('clk');function t(){e.textContent=new Date().toLocaleTimeString('en-GB',{hour12:false})}t();setInterval(t,1000)})();
@@ -691,13 +692,23 @@ document.getElementById('navTabs').addEventListener('click',function(e){
 
 // ── FORMAT ────────────────────────────────────────────────────────────
 function fp(p){
-  if(p===null||p===undefined||isNaN(p))return'--';
-  if(p>=1e4)return p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  if(p===null||p===undefined||isNaN(p)||p==='--')return'--';
+  p=+p;
+  if(p>=1000)return p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   if(p>=1)return p.toFixed(2);
-  if(p>=.01)return p.toFixed(4);
+  if(p>=0.01)return p.toFixed(4);
   return p.toFixed(6);
 }
-function fc(v,pref){pref=pref||'$';if(v===null||isNaN(v))return'--';var s=v>=0?pref+''+Math.abs(v).toFixed(2):'-'+pref+''+Math.abs(v).toFixed(2);return(v>=0?'+':'')+s}
+function fd(v){
+  if(v===null||v===undefined||isNaN(v))return'--';
+  v=+v;var abs=Math.abs(v);
+  var str=abs>=1000?abs.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):abs.toFixed(2);
+  return(v<0?'-':'')+str;
+}
+function fpnl(v){
+  if(v===null||v===undefined||isNaN(v))return'--';
+  v=+v;return(v>=0?'+$':'-$')+fd(Math.abs(v));
+}
 function pColor(v){return v>0?'var(--g)':v<0?'var(--r)':'var(--t3)'}
 
 // ── MODE TOGGLE ───────────────────────────────────────────────────────
@@ -727,97 +738,124 @@ function updateModeBadge(){
   document.getElementById('bsMode').style.color=live?'var(--r)':'var(--o)';
 }
 
-// ── FETCH PRICES (Aster DEX first, fallback Binance) ─────────────────
-async function fetchPrices(){
+// ── FETCH PRICES (Aster DEX only, proxy fallback) ────────────────────
+async function safeFetch(url,timeoutMs){
+  timeoutMs=timeoutMs||6000;
   try{
-    var syms=A.map(function(a){return a.sym});
-    // Try Aster DEX
-    var r=await fetch(ASTER_API+'/ticker/24hr',{signal:AbortSignal.timeout(5000)});
-    if(r.ok){
+    var r=await fetch(url,{signal:AbortSignal.timeout(timeoutMs)});
+    if(r.ok)return r;
+  }catch(e){}
+  return null;
+}
+
+async function fetchPrices(){
+  var urls=[
+    ASTER_API+'/ticker/24hr',
+    'https://api.allorigins.win/raw?url='+encodeURIComponent(ASTER_API+'/ticker/24hr')
+  ];
+  for(var ui=0;ui<urls.length;ui++){
+    try{
+      var r=await safeFetch(urls[ui],6000);
+      if(!r)continue;
       var tickers=await r.json();
+      if(!Array.isArray(tickers)||!tickers.length)continue;
       var updated=0;
       tickers.forEach(function(t){
         var a=A.find(function(x){return x.sym===t.symbol});
-        if(a){a.price=+t.lastPrice;a.chg=+t.priceChangePercent;a.high=+t.highPrice;a.low=+t.lowPrice;
-          var v=+t.quoteVolume;a.vol=v>=1e9?(v/1e9).toFixed(1)+'B':v>=1e6?(v/1e6).toFixed(0)+'M':v.toFixed(0);updated++}
+        if(a){
+          a.price=+t.lastPrice;a.chg=+t.priceChangePercent;
+          a.high=+t.highPrice;a.low=+t.lowPrice;
+          var v=+t.quoteVolume;
+          a.vol=v>=1e9?(v/1e9).toFixed(1)+'B':v>=1e6?(v/1e6).toFixed(0)+'M':v.toFixed(0);
+          updated++;
+        }
       });
       if(updated>0){
-        document.getElementById('cst').textContent='Live · Aster DEX';
-        document.getElementById('cst').className='cht-st ok';
-        document.getElementById('mktSource').textContent='Aster DEX';
-        document.getElementById('footSrc').textContent='Aster DEX';
+        setPriceSrc(ui===0?'Aster DEX':'Aster DEX (proxy)');
         return;
       }
-    }
-  }catch(e){}
-  // Fallback: Binance
-  try{
-    var ss=A.map(function(a){return'"'+a.sym+'"'}).join(',');
-    var rb=await fetch(BINANCE_API+'/ticker/24hr?symbols=['+ss+']');
-    var db=await rb.json();
-    db.forEach(function(t){
-      var a=A.find(function(x){return x.sym===t.symbol});
-      if(a){a.price=+t.lastPrice;a.chg=+t.priceChangePercent;a.high=+t.highPrice;a.low=+t.lowPrice;
-        var v=+t.quoteVolume;a.vol=v>=1e9?(v/1e9).toFixed(1)+'B':v>=1e6?(v/1e6).toFixed(0)+'M':v.toFixed(0)}
-    });
-    document.getElementById('cst').textContent='Live · Binance (fallback)';
-    document.getElementById('cst').className='cht-st ok';
-    document.getElementById('mktSource').textContent='Binance (fallback)';
-    document.getElementById('footSrc').textContent='Binance (fallback)';
-  }catch(e){
-    document.getElementById('cst').textContent='Price error';
-    document.getElementById('cst').className='cht-st';
-    clog('Price fetch failed: '+e.message,'err');
+    }catch(e){clog('Price fetch attempt '+(ui+1)+' failed: '+e.message,'err')}
   }
+  document.getElementById('cst').textContent='Price error — check console';
+  document.getElementById('cst').className='cht-st';
+  clog('All Aster DEX price sources failed','err');
+}
+
+function setPriceSrc(src){
+  document.getElementById('cst').textContent='Live · '+src;
+  document.getElementById('cst').className='cht-st ok';
+  document.getElementById('mktSource').textContent=src;
+  document.getElementById('footSrc').textContent=src;
 }
 
 // ── FETCH BOT DATA (data.json) ────────────────────────────────────────
 async function fetchLiveData(){
-  try{
-    var url=CFG.dataUrl+'?t='+Date.now();
-    var r=await fetch(url,{signal:AbortSignal.timeout(8000)});
-    if(!r.ok){clog('data.json fetch failed: HTTP '+r.status,'err');return false}
-    var d=await r.json();
-    botData=d;
+  var urls=[
+    CFG.dataUrl+'?t='+Date.now(),
+    'https://api.allorigins.win/raw?url='+encodeURIComponent(CFG.dataUrl)
+  ];
+  for(var ui=0;ui<urls.length;ui++){
+    try{
+      var r=await fetch(urls[ui],{signal:AbortSignal.timeout(8000)});
+      if(!r.ok){clog('data.json attempt '+(ui+1)+' failed: HTTP '+r.status,'err');continue}
+      var d=await r.json();
+      botData=d;
 
-    // Update PT from real bot data
-    if(d.equity!==undefined)PT.bal=d.equity;
-    if(d.realized_pnl!==undefined){PT.todayPnl=d.realized_pnl}// approximation until bot tracks daily
-    if(d.open_positions){PT.pos=d.open_positions}
-    else if(d.positions){PT.pos=d.positions}
-    else{PT.pos=[]}
+      // Update PT from real bot data
+      if(d.equity!==undefined)PT.bal=d.equity;
+      if(d.realized_pnl!==undefined){PT.todayPnl=d.realized_pnl}
+      if(Array.isArray(d.open_positions)){PT.pos=d.open_positions}
+      else if(Array.isArray(d.positions)){PT.pos=d.positions}
+      else{PT.pos=[]}
 
-    if(d.history&&Array.isArray(d.history)){
-      PT.hist=d.history.map(function(h){return{
-        sym:h.symbol||h.sym,side:h.side,layer:h.layer||'--',
-        entry:h.entry_price||h.entry,exit:h.exit_price||h.exit,
-        pnl:h.pnl||0,sz:h.position_size||h.sz||0,
-        time:new Date(h.closed_at||h.time||Date.now())
-      }});
+      if(d.history&&Array.isArray(d.history)){
+        PT.hist=d.history.map(function(h){return{
+          sym:h.symbol||h.sym,side:h.side,layer:h.layer||'--',
+          entry:h.entry_price||h.entry,exit:h.exit_price||h.exit,
+          pnl:h.pnl||0,sz:h.position_size||h.sz||0,
+          time:new Date(h.closed_at||h.time||Date.now())
+        }});
+      }
+
+      // Equity curve
+      var eq=d.equity||PT.start;
+      if(PT.eq.length<500){PT.eq.push(eq)}else{PT.eq.shift();PT.eq.push(eq)}
+      if(eq>PT.maxEq)PT.maxEq=eq;
+      var dd=(PT.maxEq-eq)/PT.maxEq*100;
+      if(dd>PT.maxDD)PT.maxDD=dd;
+
+      var syncEl=document.getElementById('lastSync');
+      syncEl.textContent='Synced '+new Date().toLocaleTimeString('en-GB',{hour12:false});
+      syncEl.style.color='var(--g)';
+      PT.lastSyncTime=Date.now();
+      setConnState(true);
+      if(ui>0)clog('Bot data synced via proxy','ok');
+      else clog('Bot data synced — '+Object.keys(d).join(', '),'ok');
+      return true;
+    }catch(e){
+      clog('data.json attempt '+(ui+1)+': '+e.message,'err');
     }
-
-    // Equity curve
-    var eq=d.equity||PT.start;
-    if(PT.eq.length<500){PT.eq.push(eq)}else{PT.eq.shift();PT.eq.push(eq)}
-    if(eq>PT.maxEq)PT.maxEq=eq;
-    var dd=(PT.maxEq-eq)/PT.maxEq*100;
-    if(dd>PT.maxDD)PT.maxDD=dd;
-
-    document.getElementById('lastSync').textContent='Synced '+new Date().toLocaleTimeString('en-GB',{hour12:false});
-    setConnState(true);
-    clog('Bot data synced — '+Object.keys(d).join(', '),'ok');
-    return true;
-  }catch(e){
-    setConnState(false);
-    clog('data.json error: '+e.message,'err');
-    return false;
   }
+  // All attempts failed
+  var syncEl=document.getElementById('lastSync');
+  syncEl.textContent='Sync failed';
+  syncEl.style.color='var(--r)';
+  setConnState(false);
+  clog('Could not reach data.json — check URL in Settings or CORS','err');
+  return false;
 }
 
 function setConnState(ok){
   var dot=document.getElementById('connDot'),lbl=document.getElementById('connLabel');
-  if(ok){dot.style.background='var(--g)';dot.style.boxShadow='0 0 6px rgba(0,212,160,.6)';lbl.textContent='LIVE';lbl.style.color='var(--g)'}
-  else{dot.style.background='var(--r)';dot.style.boxShadow='0 0 6px rgba(255,71,87,.4)';lbl.textContent='DISCONNECTED';lbl.style.color='var(--r)'}
+  if(ok){
+    dot.classList.add('connected');
+    dot.style.background='var(--g)';dot.style.boxShadow='0 0 6px rgba(0,212,160,.6)';
+    lbl.textContent='SYNCED';lbl.style.color='var(--g)';
+  }else{
+    dot.classList.remove('connected');
+    dot.style.background='var(--r)';dot.style.boxShadow='0 0 6px rgba(255,71,87,.4)';
+    lbl.textContent='DISCONNECTED';lbl.style.color='var(--r)';
+  }
 }
 
 // ── TICKER STRIP ──────────────────────────────────────────────────────
@@ -848,14 +886,14 @@ function rAcct(){
   var wins=PT.hist.filter(function(h){return h.pnl>0});
   var wr=PT.hist.length?(wins.length/PT.hist.length*100).toFixed(1)+'%':'--%';
 
-  document.getElementById('abEq').textContent='$'+eq.toFixed(0);
+  document.getElementById('abEq').textContent='$'+fd(eq);
   document.getElementById('abEq').style.color=eq>=PT.start?'var(--g)':'var(--r)';
-  document.getElementById('abUPnl').textContent=(upnl>=0?'+$':'-$')+Math.abs(upnl).toFixed(2);
+  document.getElementById('abUPnl').textContent=fpnl(upnl);
   document.getElementById('abUPnl').style.color=pColor(upnl);
-  document.getElementById('abRPnl').textContent=(rpnl>=0?'+$':'-$')+Math.abs(rpnl).toFixed(2);
+  document.getElementById('abRPnl').textContent=fpnl(rpnl);
   document.getElementById('abRPnl').style.color=pColor(rpnl);
   var todayPnl=botData&&botData.today_pnl!==undefined?botData.today_pnl:PT.todayPnl;
-  document.getElementById('abToday').textContent=(todayPnl>=0?'+$':'-$')+Math.abs(todayPnl).toFixed(2);
+  document.getElementById('abToday').textContent=fpnl(todayPnl);
   document.getElementById('abToday').style.color=pColor(todayPnl);
   document.getElementById('abPos').textContent=totalPos;
   document.getElementById('abLS').innerHTML='<span class="g">'+longL+'L</span> · <span class="r">'+shortL+'S</span>';
@@ -873,10 +911,10 @@ function rBotStatus(){
   document.getElementById('bsLong').textContent=d.long_layers||0;
   document.getElementById('bsShort').textContent=d.short_layers||0;
   var rpnl=d.realized_pnl||0;
-  document.getElementById('bsRPnl').textContent=(rpnl>=0?'+$':'-$')+Math.abs(rpnl).toFixed(2);
+  document.getElementById('bsRPnl').textContent=fpnl(rpnl);
   document.getElementById('bsRPnl').style.color=pColor(rpnl);
   var upnl=d.unrealized_pnl||0;
-  document.getElementById('bsUPnl').textContent=(upnl>=0?'+$':'-$')+Math.abs(upnl).toFixed(2);
+  document.getElementById('bsUPnl').textContent=fpnl(upnl);
   document.getElementById('bsUPnl').style.color=pColor(upnl);
   var ks=d.kill_switch||false;
   document.getElementById('bsKill').textContent=ks?'ON 🔴':'OFF';
@@ -917,8 +955,8 @@ function rSymCards(){
       longLayers.forEach(function(l){
         var upnl=l.unrealized_pnl||0;
         h+='<div class="sym-layer-row">'
-          +'<span>L'+(l.layer||'?')+' @$'+(fp(l.entry_price||l.entry))+'</span>'
-          +'<span style="color:'+pColor(upnl)+'">'+(upnl>=0?'+':'')+upnl.toFixed(2)+'</span>'
+          +'<span>L'+(l.layer||'?')+' @$'+fp(l.entry_price||l.entry)+'</span>'
+          +'<span style="color:'+pColor(upnl)+'">'+fpnl(upnl)+'</span>'
           +'</div>';
       });
     }else{h+='<div class="no-layers">No layers</div>'}
@@ -929,8 +967,8 @@ function rSymCards(){
       shortLayers.forEach(function(l){
         var upnl=l.unrealized_pnl||0;
         h+='<div class="sym-layer-row">'
-          +'<span>L'+(l.layer||'?')+' @$'+(fp(l.entry_price||l.entry))+'</span>'
-          +'<span style="color:'+pColor(upnl)+'">'+(upnl>=0?'+':'')+upnl.toFixed(2)+'</span>'
+          +'<span>L'+(l.layer||'?')+' @$'+fp(l.entry_price||l.entry)+'</span>'
+          +'<span style="color:'+pColor(upnl)+'">'+fpnl(upnl)+'</span>'
           +'</div>';
       });
     }else{h+='<div class="no-layers">No layers</div>'}
@@ -967,7 +1005,7 @@ function rPositions(){
       +'<td style="color:var(--t1)">'+fp(cur)+'</td>'
       +'<td style="color:var(--g);font-size:9px">'+fp(target)+'</td>'
       +'<td style="color:var(--r);font-size:9px">'+fp(sl)+'</td>'
-      +'<td style="color:'+pColor(upnl)+';font-weight:700;text-align:right">'+(upnl>=0?'+':'')+upnl.toFixed(2)+'</td>'
+      +'<td style="color:'+pColor(upnl)+';font-weight:700;text-align:right">'+fpnl(upnl)+'</td>'
       +'</tr>';
   });
   body.innerHTML=h;
@@ -992,8 +1030,8 @@ function rHistory(){
       +'<td style="color:var(--ac)">L'+(t.layer||'?')+'</td>'
       +'<td>'+fp(t.entry)+'</td>'
       +'<td>'+fp(t.exit)+'</td>'
-      +'<td style="color:'+pc+';font-weight:700">'+(t.pnl>=0?'+':'')+t.pnl.toFixed(2)+'</td>'
-      +'<td style="color:'+pc+';text-align:right">'+(pctR>=0?'+':'')+pctR.toFixed(1)+'%</td>'
+      +'<td style="color:'+pc+';font-weight:700">'+fpnl(t.pnl)+'</td>'
+      +'<td style="color:'+pc+';text-align:right">'+(pctR>=0?'+':'')+pctR.toFixed(2)+'%</td>'
       +'</tr>';
   });
   body.innerHTML=h;
@@ -1035,16 +1073,24 @@ function selA2(i){sel=i;rPairs2();rChart2();document.getElementById('tTradeLabel
 async function fetchK(s,iv,lim){
   var urls=[
     ASTER_API+'/klines?symbol='+s+'&interval='+iv+'&limit='+(lim||80),
-    BINANCE_API+'/klines?symbol='+s+'&interval='+iv+'&limit='+(lim||80)
+    'https://api.allorigins.win/raw?url='+encodeURIComponent(ASTER_API+'/klines?symbol='+s+'&interval='+iv+'&limit='+(lim||80))
   ];
   for(var i=0;i<urls.length;i++){
-    try{var r=await fetch(urls[i],{signal:AbortSignal.timeout(6000)});if(r.ok)return await r.json()}catch(e){}
+    try{
+      var r=await fetch(urls[i],{signal:AbortSignal.timeout(7000)});
+      if(r&&r.ok){var d=await r.json();if(Array.isArray(d)&&d.length)return d}
+    }catch(e){}
   }
   return[];
 }
 async function fetchD(s){
-  var urls=[ASTER_API+'/depth?symbol='+s+'&limit=12',BINANCE_API+'/depth?symbol='+s+'&limit=12'];
-  for(var i=0;i<urls.length;i++){try{var r=await fetch(urls[i],{signal:AbortSignal.timeout(5000)});if(r.ok)return await r.json()}catch(e){}}
+  var urls=[
+    ASTER_API+'/depth?symbol='+s+'&limit=10',
+    'https://api.allorigins.win/raw?url='+encodeURIComponent(ASTER_API+'/depth?symbol='+s+'&limit=10')
+  ];
+  for(var i=0;i<urls.length;i++){
+    try{var r=await fetch(urls[i],{signal:AbortSignal.timeout(5000)});if(r&&r.ok)return await r.json()}catch(e){}
+  }
   return{bids:[],asks:[]};
 }
 
@@ -1124,7 +1170,6 @@ async function rChart2(){
     document.getElementById('chart2').innerHTML='<text x="350" y="110" fill="#ff4757" text-anchor="middle" font-family="IBM Plex Mono">Error loading chart</text>';
   }
 }
-}
 
 // ── ORDER BOOK ────────────────────────────────────────────────────────
 async function rOB(){
@@ -1158,10 +1203,10 @@ function uTr(){
 function uRisk(){
   var sz=+document.getElementById('tsz').value||0,sl=+document.getElementById('tslv').value||0,lv=parseInt(document.getElementById('tlv').value)||1;
   var a=A[sel];
-  document.getElementById('ra').textContent='$'+(sz*sl/100).toFixed(2);
+  document.getElementById('ra').textContent='$'+fd(sz*sl/100);
   document.getElementById('rp').textContent=(PT.bal>0?((sz*sl/100)/PT.bal*100).toFixed(2):'0')+'%';
-  document.getElementById('rn').textContent='$'+(sz*lv).toLocaleString();
-  document.getElementById('blab').textContent='Bal: $'+PT.bal.toFixed(0);
+  document.getElementById('rn').textContent='$'+fd(sz*lv);
+  document.getElementById('blab').textContent='Bal: $'+fd(PT.bal);
   if(a.price&&sz>0&&lv>1){var liqP=side==='LONG'?a.price*(1-1/lv*.95):a.price*(1+1/lv*.95);document.getElementById('rliq').textContent=fp(liqP)}
   else{document.getElementById('rliq').textContent='--'}
 }
@@ -1169,14 +1214,16 @@ function uRisk(){
 document.getElementById('bex').onclick=function(){
   var a=A[sel],lv=parseInt(document.getElementById('tlv').value),sz=+document.getElementById('tsz').value;
   var sl=+document.getElementById('tslv').value,tp=+document.getElementById('ttpv').value;
-  if(sz>PT.bal){alert('Insufficient balance');return}if(!a.price){alert('Price not loaded');return}
+  if(sz>PT.bal){clog('Trade rejected: insufficient balance ($'+fd(PT.bal)+')','err');alog('Trade rejected: insufficient balance','red');return}
+  if(!a.price){clog('Trade rejected: price not loaded yet','err');return}
   document.getElementById('cmTitle').textContent='Confirm '+side+' '+a.s;
-  document.getElementById('cmInfo').innerHTML='<b>Symbol:</b> '+a.sym+'<br><b>Side:</b> '+side+'<br><b>Price:</b> '+fp(a.price)+'<br><b>Size:</b> $'+sz+' × '+lv+'x = $'+(sz*lv).toLocaleString()+' notional<br><b>Stop Loss:</b> '+sl+'% · <b>Take Profit:</b> '+tp+'%<br><b>Risk:</b> $'+(sz*sl/100).toFixed(2);
+  document.getElementById('cmInfo').innerHTML='<b>Symbol:</b> '+a.sym+'<br><b>Side:</b> '+side+'<br><b>Price:</b> $'+fp(a.price)+'<br><b>Size:</b> $'+fd(sz)+' × '+lv+'x = $'+fd(sz*lv)+' notional<br><b>Stop Loss:</b> '+sl+'% · <b>Take Profit:</b> '+tp+'%<br><b>Risk:</b> $'+fd(sz*sl/100);
   var eb=document.getElementById('cmExec');eb.style.background=side==='LONG'?'var(--g)':'var(--r)';eb.textContent='Confirm '+side;
   eb.onclick=function(){
     PT.bal-=sz;var qty=sz/a.price;
     PT.pos.push({symbol:a.sym,side:side,lev:lv,qty:qty,sz:sz,entry_price:a.price,entry:a.price,layer:'M',sl_price:side==='LONG'?a.price*(1-sl/100):a.price*(1+sl/100),profit_target:side==='LONG'?a.price*(1+tp/100):a.price*(1-tp/100),unrealized_pnl:0,opened_at:new Date().toISOString()});
-    alert('PAPER trade opened: '+side+' '+a.sym+' @ '+fp(a.price)+'\n\nNote: This is a dashboard-only paper trade. Your bot handles real DCA positions.');
+    clog('PAPER trade opened: '+side+' '+a.sym+' @ '+fp(a.price)+' ('+lv+'x, $'+sz+')','ok');
+    alog('Paper '+side+' '+a.sym.replace('USDT','')+' opened @ '+fp(a.price),'green');
     document.getElementById('confirmModal').classList.remove('show');
     renderUI();
   };
@@ -1212,10 +1259,10 @@ function rAn(){
   var sharpe=stdR>0?(avgR/stdR*Math.sqrt(252)):0;
   var avgRR=avgW>0&&avgL<0?Math.abs(avgW/avgL):0;
 
-  document.getElementById('anEq').textContent='$'+eq.toFixed(0);
+  document.getElementById('anEq').textContent='$'+fd(eq);
   document.getElementById('anEq').style.color=eq>=PT.start?'var(--g)':'var(--r)';
-  document.getElementById('anEqSub').textContent='Starting: $'+PT.start.toFixed(0);
-  document.getElementById('anPnl').textContent=(rpnl>=0?'+$':'-$')+Math.abs(rpnl).toFixed(2);
+  document.getElementById('anEqSub').textContent='Starting: $'+fd(PT.start);
+  document.getElementById('anPnl').textContent=fpnl(rpnl);
   document.getElementById('anPnl').style.color=pColor(rpnl);
   document.getElementById('anPnlP').textContent=(rpnl/PT.start*100).toFixed(2)+'% return';
   document.getElementById('anWr').textContent=PT.hist.length?wr.toFixed(1)+'%':'--%';
@@ -1227,48 +1274,45 @@ function rAn(){
   document.getElementById('pmT').textContent=PT.hist.length;
   document.getElementById('pmW').textContent=wins.length;
   document.getElementById('pmL').textContent=losses.length;
-  document.getElementById('pmAW').textContent=wins.length?'+$'+avgW.toFixed(2):'--';
-  document.getElementById('pmAL').textContent=losses.length?'-$'+Math.abs(avgL).toFixed(2):'--';
+  document.getElementById('pmAW').textContent=wins.length?'+$'+fd(avgW):'--';
+  document.getElementById('pmAL').textContent=losses.length?'-$'+fd(Math.abs(avgL)):'--';
   document.getElementById('pmPF').textContent=pf>100?'∞':pf>0?pf.toFixed(2):'--';
   document.getElementById('pmRR').textContent=avgRR>0?avgRR.toFixed(2)+':1':'--';
   document.getElementById('pmPo').textContent=PT.pos.length;
   document.getElementById('pmLong').textContent=longL;
   document.getElementById('pmShort').textContent=shortL;
-  document.getElementById('pmTd').textContent=(PT.todayPnl>=0?'+$':'-$')+Math.abs(PT.todayPnl).toFixed(2);
+  document.getElementById('pmTd').textContent=fpnl(PT.todayPnl);
   document.getElementById('pmTd').style.color=pColor(PT.todayPnl);
   document.getElementById('pmDD').textContent=dd.toFixed(1)+'%';
   document.getElementById('pmDD').style.color=dd>CFG.ddLimit?'var(--r)':'var(--g)';
-  document.getElementById('pmBW').textContent=bestW>0?'+$'+bestW.toFixed(2):'--';
-  document.getElementById('pmBL').textContent=bestL<0?'-$'+Math.abs(bestL).toFixed(2):'--';
+  document.getElementById('pmBW').textContent=bestW>0?'+$'+fd(bestW):'--';
+  document.getElementById('pmBL').textContent=bestL<0?'-$'+fd(Math.abs(bestL)):'--';
   document.getElementById('pmSh').textContent=PT.hist.length>=5?sharpe.toFixed(2):'Need 5+ trades';
 
-  // Equity curve
+  // Equity curve — show flat baseline even with single point
   var pts=PT.eq;
-  if(pts.length>=2){
-    var mn2=Math.min.apply(null,pts)*.998,mx2=Math.max.apply(null,pts)*1.002;if(mn2===mx2){mn2-=50;mx2+=50}
+  var drawPts=pts.length>=2?pts:[pts[0],pts[0]];
+  if(drawPts.length>=2){
+    var mn2=Math.min.apply(null,drawPts)*.998,mx2=Math.max.apply(null,drawPts)*1.002;if(mn2===mx2){mn2-=50;mx2+=50}
     var W2=660,H2=100,ox2=45,oy2=15,labelH=20;
-    function xp2(i){return ox2+i*(W2/(pts.length-1))}
+    function xp2(i){return ox2+i*(W2/(drawPts.length-1))}
     function yp2(v){return oy2+H2-((v-mn2)/(mx2-mn2))*H2}
     var cs='<defs><linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00d4a0" stop-opacity=".15"/><stop offset="100%" stop-color="#00d4a0" stop-opacity="0"/></linearGradient></defs>';
-    // Grid and Y-axis
     for(var gi=0;gi<=4;gi++){var gy2=oy2+gi*(H2/4),val2=mx2-(mx2-mn2)*(gi/4);cs+='<line x1="'+ox2+'" y1="'+gy2+'" x2="'+(ox2+W2)+'" y2="'+gy2+'" stroke="#1a2235" stroke-width=".5"/><text x="'+(ox2-5)+'" y="'+gy2+'" fill="#4a5568" font-size="8" text-anchor="end" font-family="IBM Plex Mono">$'+val2.toFixed(0)+'</text>'}
-    // X-axis dates - show day range
     var totalHeight=oy2+H2+labelH;
-    if(pts.length>1){
-      var startDate=new Date();startDate.setDate(startDate.getDate()-pts.length+1);
-      for(var di=0;di<Math.min(pts.length,7);di++){
-        var dIdx=Math.floor(di*(pts.length-1)/6);
-        var d=new Date();d.setDate(d.getDate()-pts.length+1+dIdx);
-        var dlbl=d.getDate()+'/'+(d.getMonth()+1);
+    if(pts.length>2){
+      for(var di=0;di<Math.min(drawPts.length,7);di++){
+        var dIdx=Math.floor(di*(drawPts.length-1)/6);
+        var dObj=new Date();dObj.setDate(dObj.getDate()-drawPts.length+1+dIdx);
+        var dlbl=dObj.getDate()+'/'+(dObj.getMonth()+1);
         cs+='<text x="'+xp2(dIdx)+'" y="'+(oy2+H2+12)+'" fill="#4a5568" font-size="7.5" text-anchor="middle" font-family="IBM Plex Mono">'+dlbl+'</text>';
       }
     }
     var lp2='',ap2='M'+xp2(0)+','+(oy2+H2)+' ';
-    pts.forEach(function(v,i){lp2+=xp2(i).toFixed(1)+','+yp2(v).toFixed(1)+' ';ap2+='L'+xp2(i).toFixed(1)+','+yp2(v).toFixed(1)+' '});
-    ap2+='L'+xp2(pts.length-1).toFixed(1)+','+(oy2+H2)+' Z';
+    drawPts.forEach(function(v,i){lp2+=xp2(i).toFixed(1)+','+yp2(v).toFixed(1)+' ';ap2+='L'+xp2(i).toFixed(1)+','+yp2(v).toFixed(1)+' '});
+    ap2+='L'+xp2(drawPts.length-1).toFixed(1)+','+(oy2+H2)+' Z';
     cs+='<path d="'+ap2+'" fill="url(#eg)"/><polyline points="'+lp2+'" fill="none" stroke="#00d4a0" stroke-width="1.5" stroke-linejoin="round"/>';
-    // Current value
-    var lastVal=pts[pts.length-1];
+    var lastVal=drawPts[drawPts.length-1];
     cs+='<text x="'+(ox2+W2)+'" y="'+(oy2-2)+'" fill="#00d4a0" font-size="9" text-anchor="end" font-weight="600" font-family="IBM Plex Mono">$'+lastVal.toFixed(0)+'</text>';
     document.getElementById('eqCh').setAttribute('viewBox','0 0 700 '+totalHeight);
     document.getElementById('eqCh').innerHTML=cs;
@@ -1287,8 +1331,8 @@ function rAn(){
         +'<td style="color:'+sc+';font-weight:700">'+t.side+'</td>'
         +'<td style="color:var(--ac)">L'+(t.layer||'?')+'</td>'
         +'<td>'+fp(t.entry)+'</td><td>'+fp(t.exit)+'</td>'
-        +'<td style="color:'+pc+';font-weight:700">'+(t.pnl>=0?'+':'')+t.pnl.toFixed(2)+'</td>'
-        +'<td style="color:'+pc+';text-align:right">'+(pctR>=0?'+':'')+pctR.toFixed(1)+'%</td></tr>';
+        +'<td style="color:'+pc+';font-weight:700">'+fpnl(t.pnl)+'</td>'
+        +'<td style="color:'+pc+';text-align:right">'+(pctR>=0?'+':'')+pctR.toFixed(2)+'%</td></tr>';
     });
     hb.innerHTML=hh;
   }else{he.style.display='block';hb.innerHTML=''}
@@ -1324,28 +1368,47 @@ function saveSettings(){
   CFG.symbols=document.getElementById('cfgSyms').value.trim();
   localStorage.setItem('ztCfg',JSON.stringify(CFG));
   buildAssets();renderUI();
-  clog('Settings saved','ok');
-  alert('Settings saved! Refresh interval: '+(CFG.refresh/1000)+'s');
+  startRefresh();
+  clog('Settings saved — refresh: '+(CFG.refresh/1000)+'s, symbols: '+CFG.symbols,'ok');
+  alog('Settings saved','yellow');
 }
 function loadSettingsUI(){
-  document.getElementById('cfgRefresh').value=CFG.refresh;
-  document.getElementById('cfgDataUrl').value=CFG.dataUrl;
-  document.getElementById('cfgDD').value=CFG.ddLimit;
-  document.getElementById('cfgSyms').value=CFG.symbols;
+  // Always populate from CFG (which has defaults), never blank
+  var el;
+  el=document.getElementById('cfgRefresh');if(el)el.value=CFG.refresh;
+  el=document.getElementById('cfgDataUrl');if(el)el.value=CFG.dataUrl;
+  el=document.getElementById('cfgDD');if(el)el.value=CFG.ddLimit;
+  el=document.getElementById('cfgSyms');if(el)el.value=CFG.symbols;
 }
 
 // ── RENDER ALL ────────────────────────────────────────────────────────
 function renderUI(){
   rTk();rPairs();rAcct();rBotStatus();rSymCards();rPositions();rHistory();updateModeBadge();uTr();uRisk();
   if(selPage==='analytics')rAn();
+  // Update sync age color
+  if(PT.lastSyncTime){
+    var age=(Date.now()-PT.lastSyncTime)/1000/60; // minutes
+    var syncEl=document.getElementById('lastSync');
+    if(syncEl&&syncEl.textContent.indexOf('Synced')===0){
+      syncEl.style.color=age<2?'var(--g)':age<5?'var(--o)':'var(--r)';
+    }
+  }
 }
 async function loadD(){await rChart();await rOB()}
 
 // ── MAIN LOOP ─────────────────────────────────────────────────────────
 async function init(){
-  clog('Ztrading Pilot v11 initializing...','sys');
+  // Start dot in neutral "syncing" state
+  var dot=document.getElementById('connDot');
+  dot.style.background='var(--t4)';
+  dot.style.boxShadow='none';
+
+  clog('Ztrading Pilot v12 initializing...','sys');
   loadSettingsUI();
   updateModeBadge();
+  // Show symbols immediately even before data loads
+  buildAssets();
+  rTk();rPairs();rSymCards();
   var synced=await fetchLiveData();
   await fetchPrices();
   renderUI();
@@ -1365,10 +1428,11 @@ function startRefresh(){
     await fetchPrices();
     renderUI();
     if(selPage==='trade')await rChart2();
+    if(selPage==='analytics')rAn();
   },CFG.refresh);
 }
-setInterval(async function(){await rOB()},12000);
-setInterval(async function(){await rChart()},25000);
+setInterval(async function(){if(selPage==='bot'||selPage==='trade')await rOB()},12000);
+setInterval(async function(){if(selPage==='bot')await rChart();},25000);
 
 init().then(function(){startRefresh()});
 </script>
